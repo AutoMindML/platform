@@ -4,6 +4,7 @@ import { Grid, useTheme } from "@mui/material";
 
 //const topbarHeight = 150;
 
+/** Bar that stays at the top while the list scrolls. */
 export default function GridTopbar(props: { children: React.ReactNode }) {
   const theme = useTheme();
 

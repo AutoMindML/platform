@@ -7,6 +7,7 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
+    "docs": "typedoc",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "db-push": "dotenv -e .env prisma db push",
@@ -59,6 +60,7 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^5.2.0",
     "prisma": "^6.5.0",
+    "typedoc": "^0.28.20",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.46.4"
   }

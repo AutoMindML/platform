@@ -1,3 +1,7 @@
+/**
+ * Returns the SVG path of a horizontal Bezier curve between two points. The
+ * control points are 80 to 200 units away from the end points.
+ */
 export const createCurvePath = (
   x1: number,
   y1: number,

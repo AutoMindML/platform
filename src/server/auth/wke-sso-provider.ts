@@ -4,6 +4,7 @@ import type { OAuthConfig, OAuthUserConfig } from "next-auth/providers/oauth";
 
 import { env } from "@/env.mjs";
 
+/** User data that the WKE SSO server returns. */
 export interface WKESSOProfile extends Record<string, unknown> {
   data: {
     mid: number;
@@ -20,6 +21,10 @@ type TokenResponse = {
 };
 
 // * reference document : https://sso.wke.csie.ncnu.edu.tw/document
+/**
+ * OAuth provider of the WKE SSO server. It requests the token and the user data
+ * with its own code.
+ */
 export default function WKESSOProvider<P extends WKESSOProfile>(
   options: OAuthUserConfig<P>,
 ): OAuthConfig<P> {

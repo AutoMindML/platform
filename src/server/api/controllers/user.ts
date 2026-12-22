@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { publicProcedure } from "@/server/trpc/procedure";
 
+/** Tells if a member has this email address. */
 const isEmailUsed = publicProcedure.input(z.string()).query(
   async ({ input, ctx }) => {
     const member = await ctx.prismaAdmin.member.findUnique({
@@ -18,6 +19,7 @@ const isEmailUsed = publicProcedure.input(z.string()).query(
   },
 );
 
+/** Tells if a member has this account name. */
 const isUserNameUsed = publicProcedure.input(z.string()).query(
   async ({ input, ctx }) => {
     const user = await ctx.prismaAdmin.member.findUnique({
@@ -34,6 +36,10 @@ const isUserNameUsed = publicProcedure.input(z.string()).query(
   },
 );
 
+/**
+ * Sets the account name and the email address of a member, and marks the member
+ * as valid.
+ */
 const enable = publicProcedure
   .input(
     z
@@ -61,6 +67,7 @@ const enable = publicProcedure
     return;
   });
 
+/** Removes the link between a member and a sign-in provider. */
 const unLinkAccount = publicProcedure
   .input(
     z.object({
@@ -91,6 +98,7 @@ const unLinkAccount = publicProcedure
     });
   });
 
+/** Returns the sign-in providers that are linked to a member. */
 const getLinkedAccount = publicProcedure.input(z.number().optional()).query(
   async ({ input, ctx }) => {
     if (!input) return [];

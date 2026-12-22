@@ -1,0 +1,22 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "name": "AutoMind Platform",
+  "entryPoints": ["src"],
+  "entryPointStrategy": "expand",
+  "out": "docs-site",
+  "excludeExternals": true,
+  "requiredToBeDocumented": [
+    "Enum",
+    "Variable",
+    "Function",
+    "Class",
+    "Interface",
+    "TypeAlias"
+  ],
+  "validation": {
+    "invalidLink": true,
+    "notDocumented": true,
+    "notExported": false
+  },
+  "treatWarningsAsErrors": true
+}

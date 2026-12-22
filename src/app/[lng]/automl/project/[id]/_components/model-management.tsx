@@ -44,6 +44,10 @@ interface ModelManagementProps {
   projectId: string;
 }
 
+/**
+ * Trains, lists, edits and deletes the models of a project, and predicts with
+ * them. It reads the model status every five seconds.
+ */
 export default function ModelManagement(props: ModelManagementProps) {
   const allModel = trpc.model.getAllProjectModel.useQuery(
     Number(props.projectId),

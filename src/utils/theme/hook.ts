@@ -10,12 +10,20 @@ interface ColorModeContextProps {
   toggleColorMode: () => void;
 }
 
+/**
+ * Context that lets a component switch between the light and the dark theme.
+ */
 export const ColorModeContext = createContext<ColorModeContextProps>({
   toggleColorMode: () => {},
 });
 
+/** Color mode of the theme. */
 export type ThemeMode = "dark" | "light";
 
+/**
+ * Holds the theme mode, stores it in the `theme` cookie, and returns the MUI
+ * theme with the switch function.
+ */
 export const useMode = (initTheme: ThemeMode = "light") => {
   const [mode, setMode] = useState<ThemeMode>(initTheme);
   const [, setCookie] = useCookies(["theme"]);

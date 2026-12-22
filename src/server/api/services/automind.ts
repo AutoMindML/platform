@@ -5,6 +5,10 @@ import { TRPCContextWithSession } from "@/server/trpc/procedure";
 import { HTTP_METHOD } from "@/types/web/http";
 import { csvStr2Array } from "@/utils/transformer/csv";
 
+/**
+ * Sends a request to the AutoMind API as the signed-in user, and returns the
+ * common JSON result. The `X-User-Id` header identifies the user.
+ */
 export const FetchAutoMindServerWithCommonResponse = async <T>(
   { method, path, ctx, body }: {
     method: HTTP_METHOD;
@@ -30,6 +34,10 @@ export const FetchAutoMindServerWithCommonResponse = async <T>(
   return result;
 };
 
+/**
+ * Sends a request to the AutoMind API as the signed-in user, and returns the
+ * CSV response as rows. A status other than 200 gives an empty list.
+ */
 export const FetchAutoMindServerWithCsvResponse = async (
   { method, path, ctx, body }: {
     method: HTTP_METHOD;

@@ -8,6 +8,7 @@ import { trpc } from "@/server/trpc/server";
 import { ProjectStoreProvider } from "@/store/project/project-store-provider";
 import { PageProps } from "@/types/page";
 
+/** API page of one project. */
 export default async function ProjectIdPage(
   props: { params: Promise<{ id: string }> } & PageProps,
 ) {

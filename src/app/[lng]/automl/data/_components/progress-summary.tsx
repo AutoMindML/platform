@@ -7,6 +7,7 @@ interface ProgressSummaryProps {
   titles: string[];
 }
 
+/** Card that shows which workflow steps are complete. */
 export default function ProgressSummary(props: ProgressSummaryProps) {
   return (
     <Card>

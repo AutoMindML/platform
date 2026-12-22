@@ -223,6 +223,10 @@ const saveApplierProcessingResult = protectedProcedure.input(
   },
 );
 
+/**
+ * Router for data fusion: create, save and load a fusion, preview its generated
+ * features, and merge them into the target dataset.
+ */
 export const fusion = createTRPCRouter({
   initDataFusion,
   putDataFusion,
@@ -231,12 +235,20 @@ export const fusion = createTRPCRouter({
   postFeatureGenerated,
 });
 
+/**
+ * Router for the metadata prompt of a dataset: generate it, read it and read
+ * its status.
+ */
 export const metadata = createTRPCRouter({
   generateMetadataPrompt,
   getMetadataPrompt,
   getMetadataStatus,
 });
 
+/**
+ * Router for the data processing that the LLM recommends: list the actions,
+ * preview a selection of them and save the result.
+ */
 export const applier = createTRPCRouter({
   previewApplierActions,
   previewApplierProcessingResult,

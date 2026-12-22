@@ -2,6 +2,10 @@ import { createEnv } from "@t3-oss/env-nextjs";
 import { z } from "zod";
 
 // more env usage refer to next.js doc: https://nextjs.org/docs/app/guides/environment-variables#referencing-other-variables
+/**
+ * Validated environment variables. The app does not start when a required
+ * variable is missing, unless `SKIP_ENV_VALIDATION` is set.
+ */
 export const env = createEnv({
   /**
    * Specify your server-side environment variables schema here. This way you can ensure the app

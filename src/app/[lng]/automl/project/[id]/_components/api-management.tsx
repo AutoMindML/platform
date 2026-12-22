@@ -70,6 +70,10 @@ const responseExample = `// return JSON in records format
 ]
 `;
 
+/**
+ * Creates and deletes the app of a project, shows its endpoints and sends test
+ * calls.
+ */
 export default function APIManagement(props: APIManagementProps) {
   const [generalSnackbarData, setGeneralSnackbarData] = useState<
     GeneralSnackbarData

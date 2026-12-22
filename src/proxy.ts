@@ -7,11 +7,20 @@ import { cookieName, fallbackLng, languages } from "@/i18n/settings";
 
 acceptLanguage.languages(languages);
 
+/**
+ * Limits the proxy to page requests. API routes, Next.js files and static
+ * assets do not pass through it.
+ */
 export const config = {
   // matcher: '/:lng*'
   matcher: ["/((?!api|_next/static|_next/image|assets|favicon.ico|sw.js).*)"],
 };
 
+/**
+ * Adds the language segment to a path that has none, and redirects the language
+ * root to {@link homePath}. The language comes from the cookie, then from the
+ * `Accept-Language` header, then from {@link fallbackLng}.
+ */
 export function proxy(req: NextRequest) {
   let lng;
   if (req.cookies.has(cookieName)) {

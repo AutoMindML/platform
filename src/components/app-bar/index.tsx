@@ -7,6 +7,7 @@ interface StyledAppBarProps extends AppBarProps {
   open?: boolean;
 }
 
+/** Width of the side bar in pixels. */
 export const leftSideBarWidth = 240;
 
 const StyledAppBar = styled(AppBar, {
@@ -31,6 +32,7 @@ const StyledAppBar = styled(AppBar, {
   ],
 }));
 
+/** App bar of the list pages. */
 export default function CustomAppBar(
   props: ComponentProps<typeof StyledAppBar>,
 ) {

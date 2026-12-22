@@ -8,6 +8,7 @@ import superjson, { deserialize, serialize } from "superjson";
 import { env } from "@/env.mjs";
 import { type AppRouter } from "@/server/api/root";
 
+/** Serializer of the tRPC data. It keeps types such as `Date`. */
 export const transformer = superjson;
 
 function getBaseUrl() {
@@ -16,11 +17,18 @@ function getBaseUrl() {
   return env.BASE_URL;
 }
 
+/**
+ * Returns the URL of the tRPC endpoint. In the browser, the URL is relative.
+ */
 export function getTrpcUrl() {
   return getBaseUrl() + "/api/trpc";
 }
 
 // for react server components
+/**
+ * Creates a query client with a stale time of 30 seconds. It also passes
+ * pending queries from the server to the browser.
+ */
 export function createQueryClient() {
   return new QueryClient({
     defaultOptions: {
@@ -40,5 +48,7 @@ export function createQueryClient() {
   });
 }
 
+/** Input types of all procedures, by router and procedure name. */
 export type RouterInputs = inferRouterInputs<AppRouter>;
+/** Output types of all procedures, by router and procedure name. */
 export type RouterOutputs = inferRouterOutputs<AppRouter>;

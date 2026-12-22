@@ -17,6 +17,7 @@ interface AddProjectDialogProps {
   onSubmit?: (data: { name: string; description: string }) => void;
 }
 
+/** Dialog that creates a project. */
 const AddProjectDialog: React.FC<AddProjectDialogProps> = ({
   open,
   onClose = () => {},

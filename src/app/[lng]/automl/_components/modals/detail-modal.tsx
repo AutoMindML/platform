@@ -28,6 +28,7 @@ interface DetailModalProps {
   children?: React.ReactNode;
 }
 
+/** Dialog that shows the details of an item. */
 export default function DetailModal(
   props: DetailModalProps,
 ) {

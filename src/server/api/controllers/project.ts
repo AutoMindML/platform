@@ -10,6 +10,7 @@ import { z } from "zod";
 import { env } from "@/env.mjs";
 import { protectedProcedure } from "@/server/trpc/procedure";
 
+/** Returns all projects of the user, newest first. */
 const getManyProjects = protectedProcedure.query(
   async ({ ctx }) => {
     const projects = await ctx.prismaAdmin.vd_Project.findMany({
@@ -20,6 +21,7 @@ const getManyProjects = protectedProcedure.query(
   },
 );
 
+/** Returns one project of the user, or null. */
 const getProject = protectedProcedure.input(z.string()).query(
   async ({ ctx, input }) => {
     const project = await ctx.prismaAdmin.vd_Project.findFirst({
@@ -34,6 +36,7 @@ const getProject = protectedProcedure.input(z.string()).query(
   },
 );
 
+/** Creates a project through the AutoMind API. */
 const addProject = protectedProcedure.input(
   AddObjectBasicSchema,
 ).mutation(async ({ input, ctx }) => {
@@ -53,6 +56,10 @@ const addProject = protectedProcedure.input(
   return result;
 });
 
+/**
+ * Deletes a project through the AutoMind API. The status is 0 on success and -1
+ * on failure.
+ */
 const deleteProject = protectedProcedure.input(
   z.number(),
 ).mutation(async ({ input, ctx }) => {
@@ -73,10 +80,12 @@ const deleteProject = protectedProcedure.input(
   return { status: res.status == 200 ? 0 : -1 };
 });
 
+/** Updates the name and the description of a project of the user. */
 const updateProject = protectedProcedure.input(UpdateClassInputSchema).mutation(
   updateClassService,
 );
 
+/** Returns the models of a project, newest first. */
 const getProject_ModelsBasicInfo = protectedProcedure.input(
   z.optional(z.number()),
 ).query(
@@ -95,6 +104,7 @@ const getProject_ModelsBasicInfo = protectedProcedure.input(
   },
 );
 
+/** Returns the apps of a project. */
 const getProject_ManyApp = protectedProcedure.input(z.number().optional())
   .query(
     async ({ input, ctx }) => {

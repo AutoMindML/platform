@@ -2,6 +2,7 @@ import { Icon } from "@mui/material";
 import Image from "next/image";
 import * as React from "react";
 
+/** AutoMind logo. The default size is 32 pixels. */
 export default function AutoMindIcon(
   props: React.ComponentProps<typeof Icon> & { size?: number },
 ) {

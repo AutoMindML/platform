@@ -22,6 +22,7 @@ interface DataCleaningProps {
   datasetInfo: NonNullable<RouterOutputs["dataset"]["getDatasetInfo"]>;
 }
 
+/** Workflow step that selects and previews the recommended data cleaning. */
 export default function DataCleaning(props: DataCleaningProps) {
   const {
     cleaningStatus,

@@ -11,11 +11,17 @@ import {
 import { type DatasetTable } from "@/types/dataset";
 
 // -------------------- State Interface --------------------
+/**
+ * State of the data preparation workflow: the active step, the status and the
+ * options of each step, and the previews.
+ */
 export interface WorkflowStoreState {
   // -------------------- Navigation --------------------
   activeStep: number;
   maxActiveStep: number;
+  /** Goes to the next step, up to the last one. */
   onStepNext: () => void;
+  /** Goes to the previous step, down to the first one. */
   onStepBack: () => void;
 
   // -------------------- Status & Flags --------------------
@@ -47,6 +53,7 @@ export interface WorkflowStoreState {
 }
 
 // -------------------- Store Implementation --------------------
+/** Creates the store of one data preparation workflow. */
 export const createWorkflowStore = () => {
   return createStore<WithSetState<WorkflowStoreState>>((set, get) => ({
     // -------------------- Navigation --------------------

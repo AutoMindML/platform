@@ -6,6 +6,10 @@ import { z } from "zod";
 
 import { protectedProcedure } from "@/server/trpc/procedure";
 
+/**
+ * Creates an app for a project. The app has a deployment ID and an API key for
+ * calls to the models of the project.
+ */
 export const createApp = protectedProcedure.input(
   z.object({
     project_id: z.number(),
@@ -23,6 +27,7 @@ export const createApp = protectedProcedure.input(
   );
 });
 
+/** Deletes an app by its ID. */
 export const deleteApp = protectedProcedure.input(
   z.number(),
 ).mutation(async ({ input, ctx }) => {
@@ -34,6 +39,7 @@ export const deleteApp = protectedProcedure.input(
   });
 });
 
+/** Returns the first app of a project that the user owns. */
 export const getAppInfo = protectedProcedure.input(z.number()).query(
   async ({ input, ctx }) => {
     return await ctx.prismaAdmin.vd_App_Prediction.findFirst({
@@ -45,6 +51,7 @@ export const getAppInfo = protectedProcedure.input(z.number()).query(
   },
 );
 
+/** Returns all apps of the user. */
 export const getManyApps = protectedProcedure.query(async ({ ctx }) => {
   const apps = await ctx.prismaAdmin.vd_App_Prediction.findMany({
     where: {
@@ -55,6 +62,7 @@ export const getManyApps = protectedProcedure.query(async ({ ctx }) => {
   return apps;
 });
 
+/** Calls a deployed app with an API key, to test it. */
 export const appAPICall = protectedProcedure.input(
   AppAPICallSchema,
 ).mutation(async ({ input }) => {

@@ -19,11 +19,16 @@ interface StepperSectionProps {
   completed?: boolean;
 }
 
+/** Handlers of the buttons of a step. */
 export type StepperSectionEvent = {
   onContinue: MouseEventHandler;
   onBack: MouseEventHandler;
 };
 
+/**
+ * Card with vertical steps. Each child is the content of the step at the same
+ * position.
+ */
 export default function StepperSection(props: StepperSectionProps) {
   return (
     <Card>

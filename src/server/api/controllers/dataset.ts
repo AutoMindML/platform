@@ -6,6 +6,7 @@ import { env } from "@/env.mjs";
 import { protectedProcedure } from "@/server/trpc/procedure";
 import { csvStr2Array } from "@/utils/transformer/csv";
 
+/** Returns all datasets of the user, newest first. */
 export const getManyDatasets = protectedProcedure.query(
   async ({ ctx }) => {
     const sources = await ctx.prismaAdmin.vd_Data_Source.findMany({
@@ -17,6 +18,7 @@ export const getManyDatasets = protectedProcedure.query(
   },
 );
 
+/** Returns one dataset of the user, or null. */
 export const getDatasetInfo = protectedProcedure.input(z.string().optional()).query(
   async ({ ctx, input }) => {
     if (!input) {
@@ -40,6 +42,10 @@ export const getDatasetInfo = protectedProcedure.input(z.string().optional()).qu
   },
 );
 
+/**
+ * Returns the preview rows of a dataset. The status is -1 when the AutoMind API
+ * does not return them.
+ */
 export const getDatasetContent = protectedProcedure.input(z.number().optional())
   .query(
     async ({ input, ctx }) => {
@@ -67,6 +73,7 @@ export const getDatasetContent = protectedProcedure.input(z.number().optional())
     },
   );
 
+/** Returns the preview rows of several datasets, by dataset ID. */
 export const getDatasetPreview = protectedProcedure.input(z.array(z.string()))
   .query(
     async ({ input, ctx }) => {
@@ -98,6 +105,7 @@ export const getDatasetPreview = protectedProcedure.input(z.array(z.string()))
     },
   );
 
+/** Deletes a dataset through the AutoMind API. */
 export const deleteDataset = protectedProcedure.input(z.number()).mutation(
   async ({ input, ctx }) => {
     const res = await fetch(

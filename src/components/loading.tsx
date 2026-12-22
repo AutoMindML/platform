@@ -2,6 +2,7 @@
 
 import { Box, CircularProgress, useTheme } from "@mui/material";
 
+/** Progress indicator that covers the page. */
 export default function Loading(
   props: { floating?: boolean } = { floating: true },
 ) {

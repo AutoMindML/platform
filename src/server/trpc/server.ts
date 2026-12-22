@@ -11,6 +11,7 @@ import { cache } from "react";
 
 // IMPORTANT: Create a stable getter for the query client that
 //            will return the same client during the same request.
+/** Returns the query client of the current request. */
 export const getQueryClient = cache(createQueryClient);
 
 /**
@@ -32,7 +33,17 @@ const createContext = cache(async () => {
 
 const caller = createCaller(createContext);
 
-export const { trpc, HydrateClient } = createHydrationHelpers<AppRouter>(
+export const {
+  /**
+   * tRPC caller for server components. A prefetched query reaches the client
+   * through {@link HydrateClient}.
+   */
+  trpc,
+  /**
+   * Passes the prefetched queries to the client components among its children.
+   */
+  HydrateClient,
+} = createHydrationHelpers<AppRouter>(
   caller,
   getQueryClient,
 );

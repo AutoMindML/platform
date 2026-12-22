@@ -17,6 +17,7 @@ import { type ThemeMode } from "@/utils/theme/hook";
 
 import "./globals.css";
 
+/** Title, description and icon of the site. */
 export const metadata: Metadata = {
   title: "AutoMind",
   description: "Implement ML workflow, Ops automation",
@@ -25,6 +26,10 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Root layout. It reads the session and the theme cookie, and provides them to
+ * all pages.
+ */
 export default async function RootLayout(
   { children, auth, params }: Readonly<
     {

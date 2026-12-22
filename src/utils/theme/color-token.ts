@@ -1,3 +1,4 @@
+/** Returns the color scales of a theme mode. */
 export const colorTokens = (mode: "dark" | "light") => ({
   ...(mode === "dark"
     ? {

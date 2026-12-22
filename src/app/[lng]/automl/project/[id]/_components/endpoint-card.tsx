@@ -8,6 +8,7 @@ interface EndpointCardProps {
   onClick?: () => void;
 }
 
+/** Card of one endpoint. */
 export default function EndpointCard(props: EndpointCardProps) {
   return (
     <Card

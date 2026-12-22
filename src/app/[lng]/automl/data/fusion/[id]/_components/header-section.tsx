@@ -22,6 +22,7 @@ interface HeaderSectionProps {
   setSaveDialogOpen: (value: React.SetStateAction<boolean>) => void;
 }
 
+/** Toolbar of the data fusion editor: zoom, add a table, preview and save. */
 export default function HeaderSection(
   {
     connections,

@@ -78,6 +78,10 @@ const dataReducer = (
   }
 };
 
+/**
+ * Shows items as a list or as cards, with the order and the search text of the
+ * toolbar. A click on an item opens the detail dialog.
+ */
 export default function Manager(props: ManagerProps) {
   const t = useLngNs("general");
 

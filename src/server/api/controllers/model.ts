@@ -11,6 +11,7 @@ import { z } from "zod";
 import { env } from "@/env.mjs";
 import { protectedProcedure } from "@/server/trpc/procedure";
 
+/** Returns all models of the user. */
 export const getManyModelsBasicInfo = protectedProcedure.query(
   async ({ ctx }) => {
     const models = await ctx.prismaAdmin.vd_Model.findMany({
@@ -24,6 +25,10 @@ export const getManyModelsBasicInfo = protectedProcedure.query(
   },
 );
 
+/**
+ * Starts the training of a model through the AutoMind API. It returns no result
+ * and does not report a failure of the API.
+ */
 export const addModel = protectedProcedure.input(
   z.object({
     projectId: z.number(),
@@ -60,6 +65,10 @@ export const addModel = protectedProcedure.input(
   );
 });
 
+/**
+ * Deletes a model through the AutoMind API. It reports success without a check
+ * of the API response.
+ */
 export const deleteModel = protectedProcedure.input(
   z.object({ modelId: z.number() }),
 ).mutation(
@@ -97,6 +106,7 @@ export const deleteModel = protectedProcedure.input(
   },
 );
 
+/** Returns one model of the user, or null. */
 export const getModelDetail = protectedProcedure.input(z.number().optional())
   .query(
     async ({ ctx, input }) => {
@@ -111,6 +121,10 @@ export const getModelDetail = protectedProcedure.input(z.number().optional())
     },
   );
 
+/**
+ * Returns the models of a project with their scores formatted for display,
+ * newest first.
+ */
 export const getAllProjectModel = protectedProcedure.input(z.number()).output(
   z.array(ModelDisplaySchema),
 )
@@ -151,6 +165,7 @@ export const getAllProjectModel = protectedProcedure.input(z.number()).output(
     },
   );
 
+/** Predicts a dataset with a model, and returns the rows of the result. */
 export const modelPredict = protectedProcedure.input(
   z.object({
     dataset_id: z.number(),

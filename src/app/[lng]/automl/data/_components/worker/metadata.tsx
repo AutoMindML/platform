@@ -20,6 +20,10 @@ interface MetadataProps {
   datasetInfo: NonNullable<RouterOutputs["dataset"]["getDatasetInfo"]>;
 }
 
+/**
+ * Workflow step that selects the target column and generates the metadata
+ * prompt.
+ */
 export default function Metadata(props: MetadataProps) {
   const {
     targetColumn,

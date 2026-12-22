@@ -15,6 +15,7 @@ import { trpc } from "@/server/trpc/client";
 import { useConfirmDialogStore } from "@/store/confirm-dialog";
 import { BasicItemInfo } from "@/types/shared";
 
+/** List of the models of the user. */
 export default function AllModel() {
   const t = useLngNs("mutation");
   const [cookies] = useCookies();

@@ -16,6 +16,7 @@ import {
 import { useLngNs } from "@/i18n/hooks";
 import { colorTokens } from "@/utils/theme/color-token";
 
+/** Props of {@link DynamicTable}. */
 export interface DynamicTableProps {
   data: Record<string, unknown>[];
   title?: string;
@@ -32,6 +33,7 @@ const cleanColumnName = (key: string): string => {
   return key.replace(/\r/g, "").trim();
 };
 
+/** Table that gets its columns from the data. */
 export const DynamicTable = (
   { data, title, height, tableHeightLimit }: DynamicTableProps,
 ) => {

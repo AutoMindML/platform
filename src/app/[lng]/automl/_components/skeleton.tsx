@@ -1,5 +1,6 @@
 import { Grid, Skeleton } from "@mui/material";
 
+/** Placeholder in the shape of a page. */
 export const SkeletonGroup = () => {
   return (
     <Grid container spacing={1}>

@@ -39,6 +39,7 @@ interface ListViewProps {
   ) => void;
 }
 
+/** Shows items as a table. */
 const ListView = (props: ListViewProps) => {
   const t = useLngNs("general");
   const tButton = useLngNs("button");

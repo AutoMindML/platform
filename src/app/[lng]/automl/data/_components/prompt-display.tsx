@@ -4,6 +4,7 @@ interface PromptDisplayProps {
   content: string;
 }
 
+/** Shows a prompt as preformatted text. */
 export const PromptDisplay = ({ content }: PromptDisplayProps) => {
   return (
     <Paper

@@ -14,6 +14,7 @@ interface SelectAutoCompleteProps {
   onItemClear?: () => void;
 }
 
+/** Selection of one item, with a text filter. */
 export default function SelectAutoComplete(
   {
     data,

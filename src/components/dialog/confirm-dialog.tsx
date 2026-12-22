@@ -12,6 +12,7 @@ import { useShallow } from "zustand/react/shallow";
 import { useTranslation } from "@/i18n/client";
 import { useConfirmDialogStore } from "@/store/confirm-dialog";
 
+/** Confirmation dialog that {@link useConfirmDialogStore} controls. */
 export default function ConfirmDialog() {
   const state = useConfirmDialogStore(useShallow((state) => ({ ...state })));
   const onClose = state.onClose ?? function () {};

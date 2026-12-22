@@ -28,6 +28,10 @@ import { useLngNs } from "@/i18n/hooks";
 type DataSourceType = "file" | "database" | "fusion";
 const acceptFileTypes = ["text/csv", "application/vnd.ms-excel"];
 
+/**
+ * Input of the dialog. A `file` source uses `file`, and a `database` source
+ * uses `engine` and `connection_args`.
+ */
 export interface DataSourceForm {
   type: DataSourceType;
   name: string;
@@ -49,6 +53,7 @@ interface AddDataSourceDialogProps {
   onSubmit: (data: DataSourceForm) => void;
 }
 
+/** Dialog that adds a dataset from a CSV file, a database or a data fusion. */
 const AddDataSourceDialog = (
   { open, onClose, onSubmit }: AddDataSourceDialogProps,
 ) => {

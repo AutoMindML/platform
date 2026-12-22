@@ -34,6 +34,7 @@ interface AddModelDialogProps {
   onSubmit: (data: AddModelData) => void;
 }
 
+/** Dialog that starts the training of a model. */
 const AddModelDialog = ({
   open,
   onClose,

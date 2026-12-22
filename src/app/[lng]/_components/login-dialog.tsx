@@ -8,6 +8,9 @@ import Dialog from "@mui/material/Dialog";
 import DialogContent from "@mui/material/DialogContent";
 import { useRouter } from "next/navigation";
 
+/**
+ * Full-screen dialog around the login. A close goes back to the previous page.
+ */
 export default function LoginDialog() {
   const router = useRouter();
 

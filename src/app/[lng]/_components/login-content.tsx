@@ -10,6 +10,7 @@ import { useTranslation } from "@/i18n/client";
 const providers = ["Google", "Facebook", "WKESSO"];
 const iconSize = 30;
 
+/** Sign-in buttons, one for each provider. */
 export default function LoginContent() {
   const { lng }: { lng: string } = useParams();
   const { t } = useTranslation(lng, "general");

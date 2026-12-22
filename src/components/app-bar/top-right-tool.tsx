@@ -17,6 +17,7 @@ import { useState } from "react";
 
 import { useLngNs } from "@/i18n/hooks";
 
+/** User menu and tools at the right of the app bar. */
 export default function TopRightTool() {
   const router = useRouter();
   const { data, status } = useSession();

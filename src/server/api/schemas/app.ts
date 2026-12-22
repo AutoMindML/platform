@@ -6,6 +6,10 @@ const PostAppDeployment = z.object({
   limit: z.number(),
 });
 
+/**
+ * Request to a deployed app: the API key, the deployment ID and the rows to
+ * predict.
+ */
 export const AppAPICallSchema = z.object({
   api_key: z.string(),
   deployment_id: z.string(),

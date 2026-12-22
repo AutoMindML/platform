@@ -7,6 +7,10 @@ import { ComponentProps } from "react";
 
 import { useLngNs } from "@/i18n/hooks";
 
+/**
+ * Button with a back arrow. With `backAction`, it also goes back in the browser
+ * history.
+ */
 export default function ArrowBackButton(
   props: ComponentProps<typeof IconButton> & { backAction?: boolean },
 ) {

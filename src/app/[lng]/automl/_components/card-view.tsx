@@ -41,6 +41,7 @@ interface ItemCardProps {
   ) => void;
 }
 
+/** Shows one item as a card. */
 export default function CardView(props: ItemCardProps) {
   const t = useLngNs("general");
   const tButton = useLngNs("button");

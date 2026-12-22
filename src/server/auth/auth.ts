@@ -28,6 +28,11 @@ declare module "next-auth" {
   //}
 }
 
+/**
+ * NextAuth options: the three sign-in providers, the I3S database adapter and
+ * the session fields. An account of a new provider links to the member with the
+ * same email address.
+ */
 export const authOptions: NextAuthOptions = {
   pages: {
     newUser: "/automl/data",
@@ -79,4 +84,5 @@ export const authOptions: NextAuthOptions = {
   ],
 };
 
+/** Returns the session of the current request on the server. */
 export const getServerAuthSession = () => getServerSession(authOptions);

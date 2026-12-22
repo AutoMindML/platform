@@ -15,6 +15,10 @@ const selectUserOpts = {
   },
 };
 
+/**
+ * NextAuth adapter that stores users, linked accounts and sessions in the I3S
+ * tables. A user is a `Member` with an `Object` of type 2.
+ */
 export function I3SPrismaAdapter(p: PrismaClient): Adapter {
   return {
     async createUser(userData: AdapterUser) {

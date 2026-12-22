@@ -6,6 +6,7 @@ import {
 
 import { PrismaClient } from "@prisma/client";
 
+/** Updates the name and the description of an I3S class that the user owns. */
 const updateClass = async (
   p: PrismaClient,
   input: UpdateClassInputProps,
@@ -23,6 +24,7 @@ const updateClass = async (
   });
 };
 
+/** Updates the name and the description of an I3S object that the user owns. */
 const updateObject = async (
   { p, input, userId }: DBInputProps<UpdateObjectInputProps>,
 ) => {

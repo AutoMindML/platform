@@ -6,6 +6,7 @@ interface ExampleCodeProps {
   exampleCode: string;
 }
 
+/** Code block with a copy button. */
 export default function ExampleCode(props: ExampleCodeProps) {
   const { title = "" } = props;
   const handleCopy = () => {

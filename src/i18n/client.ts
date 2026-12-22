@@ -31,6 +31,11 @@ i18nextUse(initReactI18next)
     preload: runsOnServerSide ? languages : [],
   });
 
+/**
+ * Returns the `react-i18next` translation for a language and a namespace. In
+ * the browser, it also keeps the language cookie equal to the language of the
+ * path.
+ */
 export function useTranslation(lng: string, ns: string, options?: object) {
   const [cookies, setCookie] = useCookies([cookieName]);
   const ret = useTranslationOrg(ns, options);

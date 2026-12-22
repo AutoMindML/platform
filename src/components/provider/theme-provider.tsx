@@ -5,6 +5,9 @@ import * as React from "react";
 
 import { ColorModeContext, type ThemeMode, useMode } from "@/utils/theme/hook";
 
+/**
+ * Provides the MUI theme and the switch between the light and the dark mode.
+ */
 export function ThemeProvider(
   { children, initTheme }: { children: React.ReactNode; initTheme?: ThemeMode },
 ) {

@@ -5,6 +5,9 @@ import { initTRPC, TRPCError } from "@trpc/server";
 import { Session } from "next-auth";
 import { ZodError } from "zod";
 
+/**
+ * Creates the context of a procedure from the request headers and the session.
+ */
 export const createTRPCContext = (
   opt: { headers: Headers; session?: Session | null },
 ) => {
@@ -14,6 +17,7 @@ export const createTRPCContext = (
   };
 };
 
+/** Context of a procedure that needs a session. */
 export type TRPCContextWithSession =
   & Omit<ReturnType<typeof createTRPCContext>, "session">
   & {
@@ -36,10 +40,16 @@ const t = initTRPC.context<typeof createTRPCContext>().create({
   },
 });
 
+/** Creates a tRPC router. */
 export const createTRPCRouter = t.router;
 
+/** Procedure that needs no session. Any visitor can call it. */
 export const publicProcedure = t.procedure;
 
+/**
+ * Procedure that needs a signed-in user. Without a session, it fails with
+ * `UNAUTHORIZED`.
+ */
 export const protectedProcedure = t.procedure.use(({ ctx, next }) => {
   if (!ctx.session || !ctx.session.user) {
     throw new TRPCError({ code: "UNAUTHORIZED" });
@@ -52,4 +62,5 @@ export const protectedProcedure = t.procedure.use(({ ctx, next }) => {
   });
 });
 
+/** Creates a function that calls the procedures of a router on the server. */
 export const createCallerFactory = t.createCallerFactory;

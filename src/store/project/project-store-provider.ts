@@ -3,7 +3,12 @@
 import { createProjectStore } from "./project-store";
 import { createZustandStore } from "../adapter/next";
 
-const [ProjectStoreProvider, useProjectStore] = createZustandStore(
+const [
+  /** Provides one project store to its children. */
+  ProjectStoreProvider,
+  /** Reads the project store of the nearest {@link ProjectStoreProvider}. */
+  useProjectStore,
+] = createZustandStore(
   createProjectStore,
 );
 

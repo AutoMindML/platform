@@ -1,6 +1,9 @@
 import { RouterOutputs } from "@/server/trpc/shared";
 import { BasicItemInfo } from "@/types/shared";
 
+/**
+ * Converts datasets to the common item fields that lists and selections use.
+ */
 export const datasetToBasicItem = (
   data: RouterOutputs["dataset"]["getManyDatasets"],
 ) => {

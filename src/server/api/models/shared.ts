@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+/** Schema of {@link GeneralStatus}. */
 export const GeneralStatusSchema = z.enum([
   "unavailable",
   "generating",
@@ -7,4 +8,5 @@ export const GeneralStatusSchema = z.enum([
   "training",
 ]);
 
+/** Progress of a background task or a model. */
 export type GeneralStatus = z.infer<typeof GeneralStatusSchema>;

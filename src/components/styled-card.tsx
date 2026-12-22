@@ -6,6 +6,7 @@ type StyledCardProps = {
   children?: ReactNode;
 } & ComponentProps<typeof Card>;
 
+/** Card with a title. */
 export default function StypedCard(props: StyledCardProps) {
   return (
     <Card variant={props.variant ?? "outlined"} sx={{ mt: 2, mb: 2, ...props.sx }}>

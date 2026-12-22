@@ -8,6 +8,7 @@ interface CompleteCardProps {
   message: string;
 }
 
+/** Success message. It shows only when the status is `complete`. */
 export default function CompleteCard(props: CompleteCardProps) {
   return (
     <Box>

@@ -25,6 +25,9 @@ interface FeatureEngineeringProps {
   datasetInfo: NonNullable<RouterOutputs["dataset"]["getDatasetInfo"]>;
 }
 
+/**
+ * Workflow step that selects and previews the recommended feature engineering.
+ */
 export default function FeatureEngineering(props: FeatureEngineeringProps) {
   const {
     setState,

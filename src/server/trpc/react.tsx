@@ -28,6 +28,10 @@ function getQueryClient() {
   return (clientQueryClientSingleton ??= createQueryClient());
 }
 
+/**
+ * Provides the tRPC client and the query client to client components. The
+ * browser keeps one query client.
+ */
 export const TrpcProvider = (props: TrpcProviderProps) => {
   // FIXME: miss queryClient when page content changed on dev
   const queryClient = getQueryClient();

@@ -7,6 +7,10 @@ interface StatusProgressProps {
   status: GeneralStatus;
 }
 
+/**
+ * Progress bar of a background task. It shows only while the task runs or when
+ * it is complete.
+ */
 export default function StatusProgress(props: StatusProgressProps) {
   return (
     <Box>

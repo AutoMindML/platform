@@ -11,6 +11,7 @@ interface ReviewProps {
   datasetInfo: NonNullable<RouterOutputs["dataset"]["getDatasetInfo"]>;
 }
 
+/** Workflow step that saves the processed dataset. */
 export default function Save(props: ReviewProps) {
   const {
     onStepBack,

@@ -22,6 +22,7 @@ interface EditItemDialogProps {
   onSave?: (name: string, description: string) => void;
 }
 
+/** Dialog that edits the name and the description of an item. */
 const EditItemDialog = ({
   title = "",
   open,

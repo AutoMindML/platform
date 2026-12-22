@@ -37,6 +37,10 @@ interface WorkflowProps {
   datasetContent: RouterOutputs["dataset"]["getDatasetContent"];
 }
 
+/**
+ * Data preparation workflow of a dataset: its steps, its progress and its
+ * previews.
+ */
 export default function Workflow(props: WorkflowProps) {
   const {
     activeStep,

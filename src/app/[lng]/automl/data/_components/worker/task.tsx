@@ -20,6 +20,10 @@ interface TaskProps {
   datasetInfo: NonNullable<RouterOutputs["dataset"]["getDatasetInfo"]>;
 }
 
+/**
+ * Workflow step that sets the task type. A regression task can become a
+ * classification task, but not the reverse.
+ */
 export default function Task(props: TaskProps) {
   const {
     onStepBack,

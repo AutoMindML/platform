@@ -1,5 +1,6 @@
 import { Box, Typography } from "@mui/material";
 
+/** Hint on an empty canvas. */
 export default function EmptyBlock() {
   return (
     <Box

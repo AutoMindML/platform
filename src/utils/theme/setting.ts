@@ -2,6 +2,7 @@ import { colorTokens } from "./color-token";
 
 import { alpha, ThemeOptions } from "@mui/material";
 
+/** Returns the MUI theme options of a mode: its palette and its fonts. */
 export const themeSettings = (mode: "dark" | "light"): ThemeOptions => {
   const colors = colorTokens(mode);
   return {

@@ -14,6 +14,7 @@ import { trpc } from "@/server/trpc/client";
 import { useConfirmDialogStore } from "@/store/confirm-dialog";
 import { BasicItemInfo } from "@/types/shared";
 
+/** List of the apps of the user. */
 export default function AllApp() {
   const t = useLngNs("mutaion");
 

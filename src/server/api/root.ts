@@ -36,6 +36,7 @@ const automl = createTRPCRouter({
   ...automlController,
 });
 
+/** Root router. It holds one router for each controller module. */
 export const appRouter = createTRPCRouter({
   dataset,
   user,
@@ -47,5 +48,7 @@ export const appRouter = createTRPCRouter({
   automl,
 });
 
+/** Type of {@link appRouter}. The client gets its types from it. */
 export type AppRouter = typeof appRouter;
+/** Creates a caller of {@link appRouter} for server code. */
 export const createCaller = createCallerFactory(appRouter);

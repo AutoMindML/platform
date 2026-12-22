@@ -38,3 +38,6 @@ next-env.d.ts
 # secret
 .env*
 !.env*example
+
+# generated reference docs
+/docs-site/

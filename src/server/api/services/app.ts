@@ -1,5 +1,9 @@
 import { env } from "@/env.mjs";
 
+/**
+ * Calls a deployed model through the AutoMind API with an API key, and returns
+ * the JSON response.
+ */
 export const testAutoMindAppWithJSONResponse = async (
   { body, apiKey, deploymentId }: {
     body?: object;

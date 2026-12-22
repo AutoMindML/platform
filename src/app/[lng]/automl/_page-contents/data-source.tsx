@@ -20,6 +20,7 @@ import { trpc } from "@/server/trpc/client";
 import { useConfirmDialogStore } from "@/store/confirm-dialog";
 import { BasicItemInfo } from "@/types/shared";
 
+/** List of the datasets of the user, with dialogs to add and edit them. */
 export default function DataSource() {
   const tMutation = useLngNs("mutation");
   const tButtion = useLngNs("button");

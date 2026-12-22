@@ -16,6 +16,7 @@ interface ActionMenuContextProps {
   handleActionMenuClose: () => void;
 }
 
+/** State of the action menu that a list shares with its items. */
 export const ActionMenuContext = createContext<ActionMenuContextProps>({
   openActionMenu: false,
   anchorActionMenu: null,
@@ -23,6 +24,7 @@ export const ActionMenuContext = createContext<ActionMenuContextProps>({
   handleActionMenuClose: () => {},
 });
 
+/** Creates the value of {@link ActionMenuContext}. */
 export const useActionMenu = () => {
   const [anchorActionMenu, setAnchorActionMenu] = useState<null | HTMLElement>(
     null,
@@ -52,6 +54,7 @@ interface ActionMenuProps {
   actions: ActionMenuItems;
 }
 
+/** Menu of the actions for one item. The keys of `actions` are the labels. */
 export default function ActionMenu(props: ActionMenuProps) {
   const context = useContext(ActionMenuContext);
 

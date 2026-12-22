@@ -5,6 +5,10 @@ import { getServerSession } from "next-auth";
 
 import { authOptions } from "@/server/auth/auth";
 
+/**
+ * Sends an uploaded dataset file to the AutoMind API, with the ID of the
+ * signed-in user, and returns its response.
+ */
 export const POST = async (req: NextRequest) => {
   const formData = await req.formData();
   const session = await getServerSession(authOptions);

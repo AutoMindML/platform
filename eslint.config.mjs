@@ -16,9 +16,9 @@ const eslintConfig = defineConfig([
   js.configs.recommended,
 
   // 2. Ignore Patterns
-  // Retains the original setting's requirement to ignore the .next folder
+  // Retains the original setting's requirement to ignore the .next folder, and skips the generated docs
   {
-    ignores: [".next"],
+    ignores: [".next", "docs-site"],
   },
 
   // 3. TypeScript Recommended Rules

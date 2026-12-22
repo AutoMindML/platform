@@ -75,6 +75,7 @@ const DrawerHeader = styled("div")(({ theme }) => ({
   justifyContent: "flex-end",
 }));
 
+/** Frame of the list pages: the app bar and the side bar around the content. */
 export default function Center(props: { children: ReactNode }) {
   const pathname = usePathname();
   const tAutoml = useLngNs("automl");

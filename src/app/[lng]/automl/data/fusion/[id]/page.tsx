@@ -57,6 +57,10 @@ const tableCardWidth = 360;
 const tableCardHeaderHeight = 56;
 const tableCardRowHeight = 73;
 
+/**
+ * Editor of a data fusion. The user places tables on a canvas and connects
+ * their columns.
+ */
 export default function DataFusionPage() {
   const { id: fusion_id } = useParams<{ id: string }>();
   const datasets = trpc.dataset.getManyDatasets.useQuery();

@@ -4,6 +4,7 @@ import { z } from "zod";
 // z.infer<typeof ...>
 // issue: https://github.com/colinhacks/zod/issues/62#issuecomment-694513455
 
+/** Data of a new user. */
 interface CreateUserProps {
   name: string;
   email: string;
@@ -11,6 +12,7 @@ interface CreateUserProps {
   image: string;
 }
 
+/** Schema of a user. */
 const UserZodSchema = z.object({
   id: z.string(),
   name: z.string().optional().nullable(),
@@ -18,6 +20,7 @@ const UserZodSchema = z.object({
   image: z.string().optional().nullable(),
 });
 
+/** Schema of an account of a sign-in provider that is linked to a user. */
 const AccountZodSchema = z.record(z.unknown()).and(
   z.object({
     access_token: z.string().optional(),
@@ -38,12 +41,14 @@ const AccountZodSchema = z.record(z.unknown()).and(
   }),
 );
 
+/** Schema of the settings of a user. */
 const SettingZodSchema = z.object({
   darkMode: z.boolean(),
 });
 
 type SettingSchema = z.infer<typeof SettingZodSchema>;
 
+/** Settings of a new user. */
 const defaultSetting: SettingSchema = {
   darkMode: false,
 };

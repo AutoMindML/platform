@@ -18,6 +18,7 @@ import { trpc } from "@/server/trpc/client";
 import { useConfirmDialogStore } from "@/store/confirm-dialog";
 import { BasicItemInfo } from "@/types/shared";
 
+/** List of the projects of the user, with dialogs to add and edit them. */
 export default function Project() {
   const t = useLngNs("mutation");
 

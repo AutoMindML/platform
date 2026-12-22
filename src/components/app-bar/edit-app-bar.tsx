@@ -20,6 +20,7 @@ interface EditAppBarProps {
   goBackPathname?: string;
 }
 
+/** App bar of a detail page, with a back button, the title and a menu. */
 export default function EditAppBar(props: EditAppBarProps) {
   const { title = "", menu = {}, currentMenuName, goBackPathname } = props;
   const router = useRouter();

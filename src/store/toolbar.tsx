@@ -1,7 +1,10 @@
 import { create } from "zustand";
 
+/** Layout of an item list. */
 export type ViewStatus = "grid" | "list";
+/** Field that sorts an item list. */
 export type SortAction = "name" | "created_at" | "updated_at" | "id";
+/** Layout, order and filters of an item list. */
 export type ToolbarState = {
   view: ViewStatus;
   sortBy: SortAction;
@@ -22,6 +25,7 @@ interface ToolbarStoreProps extends ToolbarState {
   ) => void;
 }
 
+/** Store of the list toolbar. All item pages share it. */
 export const useToolbarStore = create<
   ToolbarStoreProps
 >()((set) => ({

@@ -23,6 +23,7 @@ import { useShallow } from "zustand/react/shallow";
 import { useTranslation } from "@/i18n/client";
 import { SortAction, useToolbarStore } from "@/store/toolbar";
 
+/** Controls for the layout, the order and the search text of an item list. */
 export default function ControlDataToolbar() {
   const p = useParams();
   const { t } = useTranslation(p.lng as string, "general");

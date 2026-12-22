@@ -11,6 +11,7 @@ type CurrentModelInfo = {
   description: string;
 };
 
+/** Endpoint of a deployed model, as the API page of a project shows it. */
 export type Endpoint = {
   id: string;
   method: HTTP_METHOD;
@@ -19,6 +20,10 @@ export type Endpoint = {
 };
 
 // -------------------- State Interface --------------------
+/**
+ * State of the pages of one project: its dialogs, its selected items and the
+ * last prediction and API call.
+ */
 export interface ProjectStoreState {
   currentModelInfo: CurrentModelInfo;
   openAddModal: boolean;
@@ -35,6 +40,7 @@ export interface ProjectStoreState {
 }
 
 // -------------------- Store Implementation --------------------
+/** Creates the store of one project page. */
 export const createProjectStore = () => {
   return createStore<WithSetState<ProjectStoreState>>((set, get) => ({
     currentModelInfo: {

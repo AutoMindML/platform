@@ -15,6 +15,7 @@ const createContext = async (req: NextRequest) => {
   });
 };
 
+/** tRPC endpoint for `GET` and `POST`. */
 const handler = (req: NextRequest) => {
   return fetchRequestHandler({
     endpoint: "/api/trpc",

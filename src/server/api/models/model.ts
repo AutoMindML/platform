@@ -2,6 +2,7 @@ import { GeneralStatusSchema } from "./shared";
 
 import { z } from "zod";
 
+/** Schema of {@link ModelDisplay}. */
 export const ModelDisplaySchema = z.object({
   id: z.number(),
   name: z.string(),
@@ -18,4 +19,8 @@ export const ModelDisplaySchema = z.object({
   updated: z.date(),
 });
 
+/**
+ * Model with its status and its scores, formatted for display. The `format`
+ * fields hold percentages without a sign.
+ */
 export type ModelDisplay = z.infer<typeof ModelDisplaySchema>;

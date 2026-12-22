@@ -34,6 +34,7 @@ const workflowSteps = [
   },
 ];
 
+/** Data preparation page of one dataset. */
 export default async function ProjectIdPage(
   props: PageWithIdProps,
 ) {
