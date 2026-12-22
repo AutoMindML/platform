@@ -5,15 +5,11 @@ import * as engineController from "./controllers/engine";
 import * as i3sController from "./controllers/i3s";
 import * as modelController from "./controllers/model";
 import * as projectController from "./controllers/project";
-import * as userController from "./controllers/user";
 
 import { createCallerFactory, createTRPCRouter } from "@/server/trpc/procedure";
 
 const dataset = createTRPCRouter({
   ...datasetController,
-});
-const user = createTRPCRouter({
-  ...userController,
 });
 const project = createTRPCRouter({
   ...projectController,
@@ -39,7 +35,6 @@ const automl = createTRPCRouter({
 /** Root router. It holds one router for each controller module. */
 export const appRouter = createTRPCRouter({
   dataset,
-  user,
   project,
   i3s,
   model,
